@@ -214,11 +214,6 @@ html.splash #splash.is-exiting .splash-inner { opacity: 0; transition: opacity 2
 html.splash #splash.is-visible .splash-wordmark::after { animation: sp-sweep 1100ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both; }
 html.splash #splash.is-exiting .splash-wordmark::after { animation: none; translate: 101% 0; }
 
-.splash-label {
-  font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.1em;
-  text-transform: uppercase; text-align: center;
-  color: #B6C0CC;
-}
 
 
 
@@ -802,18 +797,7 @@ html.js [data-reveal="mask"].is-in { animation-name: bantaiRevealMask; }
    PREMIUM SCROLL-DRIVEN MOTION SYSTEM
    ══════════════════════════════════════════════════════════════════ */
 
-/* ─── Top scroll progress bar ─── */
-.scroll-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1001;
-  background: transparent; pointer-events: none;
-}
-.scroll-progress__bar {
-  height: 100%; width: 100%;
-  background: #92f6ff;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.08s linear;
-}
+
 
 /* ─── Back to top button ─── */
 .back-to-top {
@@ -2725,7 +2709,7 @@ html.js .scene-frame[data-reveal] {
   .dp-dialog-hint { display: none; }
   .dp-dialog-scroll img { width: auto; max-width: 100%; max-height: calc(100svh - 5.5rem); }
 }
-html:has(.dp-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+html:has(.dp-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .dp-dialog[open] { animation: dp-open 260ms var(--ease-out); }
@@ -3933,3 +3917,10 @@ echo "dx.css created"
   a[href$="download.html"],
   li:has(> a[href$="download.html"]) { display: none !important; }
 }
+
+/* scroll hairline v2 */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.sh { position: fixed; top: 35%; bottom: 35%; right: 12px; width: 3px; z-index: 1001; pointer-events: none; background: rgba(128, 140, 160, 0.32); }
+.sh-fill { position: absolute; inset: 0; background: #92f6ff; box-shadow: 0 0 0 0.5px rgba(9, 13, 20, 0.6); transform: scaleY(0); transform-origin: top center; will-change: transform; }
+html.splash .sh { visibility: hidden; }

@@ -60,30 +60,22 @@
   document.body.classList.add('page-enter');
 
   // 3. Scroll progress bar + back-to-top
-  const progress = document.createElement('div');
-  progress.className = 'scroll-progress';
-  progress.innerHTML = '<div class="scroll-progress__bar"></div>';
-  document.body.appendChild(progress);
-  const progressBar = progress.querySelector('.scroll-progress__bar');
-
   const backToTop = document.createElement('button');
   backToTop.className = 'back-to-top';
   backToTop.setAttribute('aria-label', 'Back to top');
   backToTop.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>';
   document.body.appendChild(backToTop);
 
+  const shFill = document.querySelector('.sh-fill');
   let scrollTicking = false;
-  var railTrack = document.querySelector('.rail-track');
   var navScrollHook = null;
+  function updateHair(){ if (!shFill) return; const d = document.documentElement; const max = d.scrollHeight - window.innerHeight; const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0; shFill.style.transform = 'scaleY(' + p + ')'; }
   function onScroll() {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      if (progressBar) progressBar.style.transform = 'scaleX(' + (pct/100) + ')';
-      if (railTrack) railTrack.style.setProperty('--p', (pct/100).toFixed(3));
+      updateHair();
       if (scrollTop > 600) backToTop.classList.add('is-visible');
       else backToTop.classList.remove('is-visible');
       if (navScrollHook) navScrollHook(scrollTop);
@@ -186,6 +178,7 @@ function initNav() {
   window.addEventListener('resize', function () {
     cancelAnimationFrame(rz);
     rz = requestAnimationFrame(settle);
+    updateHair();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
 
@@ -261,6 +254,7 @@ initNav();
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  updateHair();
   backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }); });
 
   // Mobile nav toggle

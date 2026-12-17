@@ -34,6 +34,7 @@
   <noscript><style>#splash{display:none !important;}</style></noscript>
 </head>
 <body>
+  <div class="sh" aria-hidden="true"><span class="sh-fill"></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div id="splash" aria-hidden="true">
@@ -74,12 +75,6 @@
         <span class="ab-rule" aria-hidden="true"></span>
         <p class="ab-lead">Hello, I am AJ Domingo, a 4th year Bachelor of Science in Information Technology student. BantAI is my capstone project.</p>
         <p class="ab-lead">I worked on it by myself, from the first plan to the installer you can download. There is still a lot I am learning, and this page is a simple account of how it was made.</p>
-        <ul class="ab-jump" aria-label="On this page">
-          <li><a href="#ab-purpose"><span>Purpose</span></a></li>
-          <li><a href="#ab-did"><span>What I worked on</span></a></li>
-          <li><a href="#ab-journey"><span>How it went</span></a></li>
-          <li><a href="#ab-stack"><span>What I used</span></a></li>
-        </ul>
       </div>
 
     </div>
@@ -125,7 +120,7 @@
         <li class="ab-step ab-rv"><p class="ab-step-n">Step 03</p><h3 class="ab-step-t">Building the console</h3><p class="ab-step-p">I built the part that stores each session, and the screens where a proctor reviews every flagged moment and decides what to do.</p></li>
         <li class="ab-step ab-rv"><p class="ab-step-n">Step 04</p><h3 class="ab-step-t">The version that failed</h3><p class="ab-step-p">My first live video design made the computer run out of memory and freeze. I started that part again. BantAI now keeps one watermarked photo at the moment of a flag instead of video.</p></li>
         <li class="ab-step ab-rv"><p class="ab-step-n">Step 05</p><h3 class="ab-step-t">A Windows desktop app</h3><p class="ab-step-p">I packaged BantAI as a Windows desktop app and added support for USB and network cameras.</p></li>
-        <li class="ab-step ab-rv"><p class="ab-step-n">Step 06</p><h3 class="ab-step-t">Version 1, then Version 2</h3><p class="ab-step-p">Version 1 is ready as a Windows installer. Version 2 is still in progress and is not available yet.</p></li>
+        <li class="ab-step ab-rv"><p class="ab-step-n">Step 06</p><h3 class="ab-step-t">Shipping Version 1</h3><p class="ab-step-p">Version 1 is ready as a Windows installer. Building it taught me how to package a desktop app, handle camera input and keep everything local.</p></li>
       </ol>
     </div>
   </section>
@@ -145,7 +140,7 @@
           <li class="ab-tool ab-rv"><h3 class="ab-tool-n">HTML, CSS and JavaScript</h3><p class="ab-tool-d">The console screens and this website.</p></li>
           <li class="ab-tool ab-rv"><h3 class="ab-tool-n">PyInstaller and Inno Setup</h3><p class="ab-tool-d">Wrap the program into one installer for Windows.</p></li>
         </ul>
-        <p class="ab-credit ab-rv">Detection and pose estimation use YOLOv8n and YOLOv8 Pose from Ultralytics, licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.txt" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0</a>. Source repository: <a href="https://github.com/ultralytics/ultralytics" target="_blank" rel="noopener noreferrer">github.com/ultralytics/ultralytics</a></p>
+        <p class="ab-credit ab-rv">Ultralytics YOLOv8 (YOLOv8n-Pose and YOLOv8n models), used under the <a href="https://www.gnu.org/licenses/agpl-3.0.txt" target="_blank" rel="noopener noreferrer">AGPL-3.0 License</a>. Source repository: <a href="https://github.com/ultralytics/ultralytics" target="_blank" rel="noopener noreferrer">github.com/ultralytics/ultralytics</a></p>
       </div>
     </div>
   </section>
