@@ -2599,7 +2599,6 @@ html.js .scene-frame[data-reveal] {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "title" "media" "specs";
 }
-.dp-setup + .dp-setup { margin-top: clamp(3rem, 6vw, 5.5rem); }
 .dp-setup-title { grid-area: title; margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 .dp-media { grid-area: media; min-width: 0; }
 .dp-img { display: block; width: 100%; height: auto; }
@@ -2613,10 +2612,6 @@ html.js .scene-frame[data-reveal] {
     grid-template-rows: auto 1fr;
     grid-template-areas: "media title" "media specs";
     column-gap: var(--dp-gap2); row-gap: 1.5rem; align-items: start;
-  }
-  .dp-setup--r {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    grid-template-areas: "title media" "specs media";
   }
   .dp-specs > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   .dp-specs dt { padding-top: 0; }
@@ -2723,11 +2718,10 @@ html:has(.dp-dialog[open]) { overflow: hidden; }
     .dp-row .dp-row-text, .dp-row .dp-nots, .dp-row .dp-faq {
       animation: dp-in-r linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
     }
-    .dp-setup--r .dp-setup-title, .dp-setup--r .dp-specs, .dp-row-title {
+    .dp-row-title {
       animation: dp-in-l linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
     }
     .dp-setup--l .dp-shot img { animation: dp-wipe-l linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .dp-setup--r .dp-shot img { animation: dp-wipe-r linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   }
   @supports (interpolate-size: allow-keywords) {
     .dp-q::details-content { block-size: 0; overflow: clip; transition: block-size 280ms var(--ease-out), content-visibility 280ms allow-discrete; }
